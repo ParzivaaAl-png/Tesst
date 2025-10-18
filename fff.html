@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FFF Конструктор Тестов</title>
+    <link rel="stylesheet" href="fcc.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1>🎯 Конструктор Тестов</h1>
+            <p>Создавайте тесты с перемешанными вопросами и ответами</p>
+        </header>
+
+        <!-- Создание теста -->
+        <div class="creator-section" id="creatorSection">
+            <h2>📝 Создание теста</h2>
+            
+            <div class="test-info">
+                <input type="text" id="testTitle" placeholder="Название теста" class="input-field">
+                <textarea id="testDescription" placeholder="Описание теста" class="input-field"></textarea>
+            </div>
+
+            <div class="question-form">
+                <h3>Добавить вопрос</h3>
+                
+                <textarea id="questionText" placeholder="Введите текст вопроса..." class="input-field"></textarea>
+                
+                <div class="options-container">
+                    <div class="option-item">
+                        <input type="text" placeholder="Вариант ответа 1" class="option-input">
+                        <label class="radio-label">
+                            <input type="radio" name="correct" value="0"> Правильный
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <input type="text" placeholder="Вариант ответа 2" class="option-input">
+                        <label class="radio-label">
+                            <input type="radio" name="correct" value="1"> Правильный
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <input type="text" placeholder="Вариант ответа 3" class="option-input">
+                        <label class="radio-label">
+                            <input type="radio" name="correct" value="2"> Правильный
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <input type="text" placeholder="Вариант ответа 4" class="option-input">
+                        <label class="radio-label">
+                            <input type="radio" name="correct" value="3"> Правильный
+                        </label>
+                    </div>
+                </div>
+
+                <textarea id="questionHint" placeholder="Подсказка (пояснение к правильному ответу)" class="input-field"></textarea>
+                
+                <div class="btn-container">
+                    <button onclick="addQuestion()" class="btn btn-primary">➕ Добавить вопрос</button>
+                </div>
+            </div>
+
+            <div class="questions-list" id="questionsList">
+                <h3>Добавленные вопросы: <span id="questionsCount">0</span></h3>
+                <div class="questions-grid" id="questionsContainer"></div>
+            </div>
+
+            <div class="btn-container">
+                <button onclick="createTest()" class="btn btn-success" id="createTestBtn">🚀 Создать тест</button>
+            </div>
+        </div>
+
+        <!-- Прохождение теста -->
+        <div class="test-section hidden" id="testSection">
+            <h2 id="testTitleDisplay"></h2>
+            <p id="testDescriptionDisplay"></p>
+            
+            <div class="test-controls">
+                <button onclick="shuffleTest()" class="btn btn-secondary">🔀 Перемешать вопросы</button>
+                <button onclick="startOver()" class="btn btn-outline">🔄 Начать заново</button>
+            </div>
+
+            <div class="test-questions" id="testQuestions"></div>
+            
+            <div class="btn-container">
+                <button onclick="checkResults()" class="btn btn-primary" id="checkResultsBtn">✅ Проверить ответы</button>
+            </div>
+            
+            <div class="results hidden" id="results">
+                <h3>Результаты теста</h3>
+                <div id="resultsContent"></div>
+                <div class="btn-container">
+                    <button onclick="restartTest()" class="btn btn-success">🔄 Пройти еще раз</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="fss.js"></script>
+</body>
+</html>
